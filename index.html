@@ -1,0 +1,1328 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>The National Health Insurance Debate: A Comprehensive Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        /* Mermaid Chart Styling */
+        .mermaid-container {
+            display: flex;
+            justify-content: center;
+            min-height: 300px;
+            max-height: 800px;
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mermaid-container .mermaid {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            cursor: grab;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none; /* 防止触摸设备上的默认行为 */
+            -webkit-user-select: none; /* 防止文本选择 */
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .mermaid-container .mermaid svg {
+            max-width: 100%;
+            height: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mermaid-container .mermaid:active {
+            cursor: grabbing;
+        }
+
+        .mermaid-container.zoomed .mermaid {
+            height: 100%;
+            width: 100%;
+            cursor: grab;
+        }
+
+        .mermaid-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mermaid-control-btn {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #374151;
+            font-size: 14px;
+            min-width: 36px;
+            height: 36px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mermaid-control-btn:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .mermaid-control-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Improve mermaid text contrast and styling */
+        .mermaid .node rect,
+        .mermaid .node circle,
+        .mermaid .node ellipse,
+        .mermaid .node polygon {
+            stroke-width: 2px !important;
+        }
+        
+        .mermaid .node .label {
+            font-weight: 500 !important;
+            font-size: 14px !important;
+        }
+        
+        .mermaid .edgeLabel {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            padding: 4px 8px !important;
+            border-radius: 4px !important;
+            font-weight: 500 !important;
+        }
+
+        @media (max-width: 1024px) {
+            .mermaid-control-btn:not(.reset-zoom) {
+                display: none;
+            }
+            .mermaid-controls {
+                top: auto;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Crimson Text', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'navy': '#1e3a8a',
+                        'warm-gray': '#78716c',
+                        'soft-blue': '#dbeafe'
+                    }
+                }
+            }
+        }
+    </script>
+  <base target="_blank">
+</head>
+
+  <body class="font-sans text-gray-800 bg-white">
+    <!-- Toggle Button for Mobile -->
+    <button id="toc-toggle" class="fixed top-4 left-4 z-50 p-2 bg-navy text-white rounded-lg shadow-lg md:hidden">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Fixed Table of Contents -->
+    <nav id="toc" class="fixed left-0 top-0 h-full w-80 bg-gray-50 border-r border-gray-200 overflow-y-auto z-50 p-6 transform -translate-x-full md:translate-x-0 md:block transition-transform duration-300">
+      <div class="mb-8">
+        <h2 class="font-serif text-xl font-semibold text-navy mb-4">Table of Contents</h2>
+        <div class="space-y-2 text-sm">
+          <a href="#introduction" class="block py-1 text-warm-gray hover:text-navy transition-colors">1. Introduction: Framing the Debate</a>
+          <a href="#historical-context" class="block py-1 text-warm-gray hover:text-navy transition-colors">2. Historical Context of U.S. Health Policy</a>
+          <a href="#international-models" class="block py-1 text-warm-gray hover:text-navy transition-colors">3. International Models of Universal Healthcare</a>
+          <a href="#policy-proposals" class="block py-1 text-warm-gray hover:text-navy transition-colors">4. Specific Policy Proposals for the U.S.</a>
+          <a href="#affirmative-arguments" class="block py-1 text-warm-gray hover:text-navy transition-colors">5. Common Affirmative Arguments</a>
+          <a href="#negative-arguments" class="block py-1 text-warm-gray hover:text-navy transition-colors">6. Common Negative Arguments and Critiques</a>
+          <a href="#conclusion" class="block py-1 text-warm-gray hover:text-navy transition-colors">7. Conclusion: The Path Forward</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="md:ml-80">
+      <!-- Hero Section -->
+      <header class="relative bg-gradient-to-br from-navy to-blue-900 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+          <img src="https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/0f8005228c8c97c5e7e62fee5b6e01543507ba69.jpg" alt="Abstract healthcare debate concept" class="w-full h-full object-cover" size="wallpaper" aspect="wide" query="abstract healthcare debate" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-16">
+          <div class="grid grid-cols-12 gap-8 items-center">
+            <div class="col-span-12 lg:col-span-7">
+              <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-6">
+                <em class="italic">The National Health Insurance Debate:</em>
+                <br/>
+                A Comprehensive Analysis for Competitive Debate
+              </h1>
+              <p class="text-lg sm:text-xl text-blue-100 mb-8 leading-relaxed">
+                Navigating the complexities of the 2026-2027 policy debate resolution through historical context, international comparisons, and strategic argumentation.
+              </p>
+            </div>
+            <div class="col-span-12 lg:col-span-5">
+              <div class="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20">
+                <h3 class="font-serif text-xl font-semibold mb-4">Debate Resolution</h3>
+                <blockquote class="text-lg italic font-medium text-blue-100">
+                  &#34;Resolved: The United States federal government should establish national health insurance in the United States.&#34;
+                </blockquote>
+                <cite class="text-sm text-blue-200 mt-2 block">— NFHS 2026-2027 Topic</cite>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Introduction Section -->
+      <section id="introduction" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
+          <h2 class="font-serif text-3xl font-bold text-navy mb-8">Introduction: Framing the Debate</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-lg leading-relaxed mb-6">
+              The 2026-2027 National High School Policy Debate topic marks a significant return to a central and highly contentious issue in American domestic policy, one that has not been the focus of the national high school debate topic for over three decades <a href="#ref-452" class="text-navy hover:underline">[452]</a>. The resolution&#39;s wording is both direct and expansive, compelling debaters to engage with fundamental questions about the role of government, the nature of rights, and the structure of a multi-trillion-dollar sector of the economy.
+            </p>
+
+            <div class="bg-soft-blue p-6 rounded-lg mb-8 border-l-4 border-navy">
+              <h3 class="font-serif text-xl font-semibold text-navy mb-4">Key Definitions and Interpretations</h3>
+              <p class="mb-4">A critical first step for any debate team is to establish clear and strategic interpretations of the key terms within the resolution:</p>
+
+              <div class="grid md:grid-cols-3 gap-6 mt-6">
+                <div class="bg-white p-4 rounded border">
+                  <h4 class="font-semibold text-navy mb-2">&#34;Establish&#34;</h4>
+                  <p class="text-sm">Creating a new, comprehensive system from the ground up, whether through a single-payer model or a public option framework.</p>
+                </div>
+                <div class="bg-white p-4 rounded border">
+                  <h4 class="font-semibold text-navy mb-2">&#34;National Health Insurance&#34;</h4>
+                  <p class="text-sm">A spectrum from universal government-funded programs to voluntary public options competing with private insurers.</p>
+                </div>
+                <div class="bg-white p-4 rounded border">
+                  <h4 class="font-semibold text-navy mb-2">&#34;United States&#34;</h4>
+                  <p class="text-sm">Specifies federal action with nationwide scope, opening federalism and sovereignty debates.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-lg leading-relaxed">
+              The selection of this resolution marks a return to a fundamental debate that has persisted in American politics for over eight decades, tracing back to President Harry Truman&#39;s failed attempt in 1945 to establish a comprehensive national health care program <a href="#ref-362" class="text-navy hover:underline">[362]</a>. Since then, thirteen subsequent presidents have grappled with the same core questions about the government&#39;s proper role in healthcare, a sector that now consumes nearly 18% of the U.S. economy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Historical Context Section -->
+      <section id="historical-context" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8">
+          <h2 class="font-serif text-3xl font-bold text-navy mb-8">Historical Context of U.S. Health Policy</h2>
+
+          <div class="grid lg:grid-cols-3 gap-8 mb-12">
+            <div class="lg:col-span-2">
+              <h3 class="font-serif text-xl font-semibold text-navy mb-4">Early 20th Century: The Genesis of the Debate</h3>
+              <p class="mb-4">
+                The modern debate over national health insurance in the United States has its roots in the early 20th century, a period of rapid industrialization, urbanization, and social reform. The first serious push for government-sponsored health insurance came in the 1910s, inspired by European social insurance programs <a href="#ref-323" class="text-navy hover:underline">[323]</a>.
+              </p>
+
+              <div class="bg-white p-4 rounded border-l-4 border-navy mb-4">
+                <h4 class="font-semibold text-navy mb-2">The American Association for Labor Legislation (AALL)</h4>
+                <p class="text-sm">In 1915, the AALL drafted model bills for state-level medical benefits to low-income workers, representing the first serious proposal for government-sponsored health insurance in the United States.</p>
+              </div>
+
+              <p class="mb-4">
+                The American Medical Association (AMA) emerged as a powerful opponent, with its House of Delegates passing a resolution in 1920 officially opposing compulsory health insurance, with Illinois delegates calling it a &#34;dangerous bolshevik&#34; scheme <a href="#ref-323" class="text-navy hover:underline">[323]</a>.
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+              <h4 class="font-serif text-lg font-semibold text-navy mb-4">Timeline: Key Milestones</h4>
+              <div class="space-y-3 text-sm">
+                <div class="flex items-start">
+                  <div class="bg-navy text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold mr-3 mt-0.5">1915</div>
+                  <div>AALL proposes state-level health insurance</div>
+                </div>
+                <div class="flex items-start">
+                  <div class="bg-navy text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold mr-3 mt-0.5">1920</div>
+                  <div>AMA officially opposes compulsory insurance</div>
+                </div>
+                <div class="flex items-start">
+                  <div class="bg-navy text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold mr-3 mt-0.5">1965</div>
+                  <div>Medicare and Medicaid established</div>
+                </div>
+                <div class="flex items-start">
+                  <div class="bg-navy text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold mr-3 mt-0.5">2010</div>
+                  <div>Affordable Care Act becomes law</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h3 class="font-serif text-xl font-semibold text-navy mb-4">The 1960s: Medicare and Medicaid</h3>
+            <p class="mb-4">
+              The 1960s marked a turning point with the creation of Medicare and Medicaid in 1965. Medicare, a federal health insurance program for Americans aged 65 and older, was designed as a universal, single-payer system. Medicaid, a joint federal-state program, provided health coverage for low-income Americans <a href="#ref-281" class="text-navy hover:underline">[281]</a>.
+            </p>
+
+            <div class="bg-white p-6 rounded-lg border border-gray-200 mb-6">
+              <h4 class="font-semibold text-navy mb-4">Impact and Limitations</h4>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h5 class="font-medium text-gray-800 mb-2">Medicare Success</h5>
+                  <ul class="text-sm space-y-1 text-gray-600">
+                    <li>• 19 million Americans enrolled in first year</li>
+                    <li>• Universal coverage for elderly population</li>
+                    <li>• Single-payer administrative efficiency</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 class="font-medium text-gray-800 mb-2">Coverage Gaps</h5>
+                  <ul class="text-sm space-y-1 text-gray-600">
+                    <li>• Doesn&#39;t cover all medical expenses</li>
+                    <li>• No long-term or dental care coverage</li>
+                    <li>• Created need for supplemental &#34;Medigap&#34; plans</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-navy mb-4">The Affordable Care Act (ACA) of 2010</h3>
+            <p class="mb-4">
+              The ACA represented the most comprehensive reform since Medicare and Medicaid, passing Congress with only Democratic votes and facing immediate Republican opposition <a href="#ref-279" class="text-navy hover:underline">[279]</a>. The deeply partisan vote reflected fundamental disagreements over government&#39;s role in healthcare.
+            </p>
+
+            <div class="bg-white p-6 rounded-lg border border-gray-200">
+              <h4 class="font-semibold text-navy mb-4">Key ACA Provisions</h4>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h5 class="font-medium text-gray-800 mb-2">Market Reforms</h5>
+                  <ul class="text-sm space-y-1 text-gray-600">
+                    <li>• Individual mandate requiring coverage</li>
+                    <li>• Employer mandate for large employers</li>
+                    <li>• Health insurance marketplaces</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 class="font-medium text-gray-800 mb-2">Consumer Protections</h5>
+                  <ul class="text-sm space-y-1 text-gray-600">
+                    <li>• Prohibition on pre-existing condition exclusions</li>
+                    <li>• Essential health benefits requirement</li>
+                    <li>• Young adult coverage extension to age 26</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Policy Proposals Section -->
+      <section id="policy-proposals" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8">
+          <h2 class="font-serif text-3xl font-bold text-navy mb-8">Specific Policy Proposals for the United States</h2>
+
+          <div class="mb-12">
+            <h3 class="font-serif text-xl font-semibold text-navy mb-6">&#34;Medicare for All&#34; (Single-Payer)</h3>
+
+            <div class="bg-soft-blue p-6 rounded-lg mb-6">
+              <h4 class="font-semibold text-navy mb-4">The &#34;Medicare for All Act&#34; (S.1506, 119th Congress)</h4>
+              <p class="mb-4">
+                The most current version introduced by Senator Bernie Sanders and Representative Pramila Jayapal provides a detailed blueprint for transitioning to a single-payer system over four years <a href="#ref-3" class="text-navy hover:underline">[3]</a>
+                <a href="#ref-4" class="text-navy hover:underline">[4]</a>.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-4 rounded">
+                  <h5 class="font-medium text-navy mb-2">Transition Timeline</h5>
+                  <ul class="text-sm space-y-1">
+                    <li>• Year 1: Eligibility age lowered to 55</li>
+                    <li>• Year 2: Eligibility age lowered to 45</li>
+                    <li>• Year 3: Eligibility age lowered to 35</li>
+                    <li>• Year 4: Universal coverage for all</li>
+                  </ul>
+                </div>
+                <div class="bg-white p-4 rounded">
+                  <h5 class="font-medium text-navy mb-2">Comprehensive Coverage</h5>
+                  <ul class="text-sm space-y-1">
+                    <li>• Primary and preventive care</li>
+                    <li>• Prescription drugs</li>
+                    <li>• Emergency care and long-term care</li>
+                    <li>• Mental health, dental, and vision services</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-green-50 p-4 rounded border-l-4 border-green-600">
+                <h5 class="font-semibold text-green-800 mb-2">Affirmative Arguments</h5>
+                <ul class="text-sm text-green-700 space-y-1">
+                  <li>• Universal coverage eliminates uninsured</li>
+                  <li>• No out-of-pocket costs (premiums, deductibles)</li>
+                  <li>• Government negotiating power lowers costs</li>
+                  <li>• Simplified administration reduces bureaucracy</li>
+                </ul>
+              </div>
+              <div class="bg-red-50 p-4 rounded border-l-4 border-red-600">
+                <h5 class="font-semibold text-red-800 mb-2">Negative Concerns</h5>
+                <ul class="text-sm text-red-700 space-y-1">
+                  <li>• $30-40 trillion estimated cost over 10 years</li>
+                  <li>• Elimination of private insurance industry</li>
+                  <li>• Potential for government rationing</li>
+                  <li>• Massive tax increases required</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h3 class="font-serif text-xl font-semibold text-navy mb-6">The Public Option</h3>
+
+            <p class="mb-4">
+              The public option represents a more incremental approach, creating a government-run insurance plan that competes alongside private plans in ACA marketplaces. This approach preserves choice while increasing competition <a href="#ref-387" class="text-navy hover:underline">[387]</a>.
+            </p>
+
+            <div class="bg-white p-6 rounded-lg border border-gray-200 mb-6">
+              <h4 class="font-semibold text-navy mb-4">State-Level Success: Nevada&#39;s &#34;Battle Born State Plans&#34;</h4>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <p class="mb-2">Nevada&#39;s public option, launched January 1, 2026, demonstrates real-world viability <a href="#ref-6" class="text-navy hover:underline">[6]</a>
+                    <a href="#ref-7" class="text-navy hover:underline">[7]</a>.
+                  </p>
+                  <ul class="text-sm space-y-1 text-gray-600">
+                    <li>• Plans must be at least 5% cheaper than benchmark</li>
+                    <li>• One in five marketplace enrollees choose public option</li>
+                    <li>• Leverages state purchasing power for lower rates</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 class="font-medium text-gray-800 mb-2">Key Features</h5>
+                  <ul class="text-sm space-y-1 text-gray-600">
+                    <li>• Voluntary enrollment preserves choice</li>
+                    <li>• Self-sustaining through premiums</li>
+                    <li>• Increases market competition</li>
+                    <li>• Builds on existing ACA framework</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- International Models Section -->
+      <section id="international-models" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8">
+          <h2 class="font-serif text-3xl font-bold text-navy mb-8">International Models of Universal Healthcare</h2>
+
+          <p class="text-lg mb-8">
+            The United States is the only high-income country without universal health coverage <a href="#ref-49" class="text-navy hover:underline">[49]</a>. Examining international models provides valuable insights into alternative approaches to achieving universal coverage.
+          </p>
+
+          <!-- Healthcare Spending Comparison Chart -->
+          <div class="mb-12">
+            <h3 class="font-serif text-xl font-semibold text-navy mb-6">Healthcare Spending Comparison</h3>
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center p-4 bg-blue-50 rounded">
+                  <div class="text-2xl font-bold text-navy">$12,500</div>
+                  <div class="text-sm text-gray-600">United States</div>
+                  <div class="text-xs text-gray-500">per capita (2023)</div>
+                </div>
+                <div class="text-center p-4 bg-green-50 rounded">
+                  <div class="text-2xl font-bold text-green-800">$4,200</div>
+                  <div class="text-sm text-gray-600">United Kingdom</div>
+                  <div class="text-xs text-gray-500">per capita (2023)</div>
+                </div>
+                <div class="text-center p-4 bg-yellow-50 rounded">
+                  <div class="text-2xl font-bold text-yellow-800">$8,503</div>
+                  <div class="text-sm text-gray-600">Germany</div>
+                  <div class="text-xs text-gray-500">per capita (2023)</div>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 mt-4">
+                Source: <a href="#ref-54" class="text-navy hover:underline">[54]</a>, <a href="#ref-76" class="text-navy hover:underline">[76]</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-8 mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+              <h3 class="font-serif text-lg font-semibold text-navy mb-4">United Kingdom: NHS</h3>
+              <img src="https://kimi-web-img.moonshot.cn/img/ichef.bbci.co.uk/41c5d0b1b0bd5f9d2b3de553eaf79ebe916f9a9d.jpg" alt="NHS hospital building" class="w-full h-32 object-cover rounded mb-4" size="medium" aspect="wide" style="photo" query="NHS hospital building" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+              <div class="space-y-3 text-sm">
+                <div>
+                  <span class="font-medium text-gray-800">Structure:</span> Single-payer, tax-funded system
+                </div>
+                <div>
+                  <span class="font-medium text-gray-800">Strengths:</span> Universal access, cost control, equity
+                </div>
+                <div>
+                  <span class="font-medium text-gray-800">Challenges:</span> Wait times, budget constraints
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+              <h3 class="font-serif text-lg font-semibold text-navy mb-4">Germany: SHI Model</h3>
+              <img src="https://kimi-web-img.moonshot.cn/img/www.cfmoller.com/8946ed5a6bd6b2ea39ae15421fff9af8f5a23feb.jpg" alt="Modern German hospital building" class="w-full h-32 object-cover rounded mb-4" size="medium" aspect="wide" style="photo" query="German hospital building" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+              <div class="space-y-3 text-sm">
+                <div>
+                  <span class="font-medium text-gray-800">Structure:</span> Multi-payer social insurance
+                </div>
+                <div>
+                  <span class="font-medium text-gray-800">Strengths:</span> Choice, competition, universal coverage
+                </div>
+                <div>
+                  <span class="font-medium text-gray-800">Challenges:</span> Rising costs, administrative complexity
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+              <h3 class="font-serif text-lg font-semibold text-navy mb-4">Canada: NHI</h3>
+              <div class="bg-gray-100 h-32 rounded mb-4 flex items-center justify-center">
+                <span class="text-gray-500">System Overview</span>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div>
+                  <span class="font-medium text-gray-800">Structure:</span> Provincial single-payer systems
+                </div>
+                <div>
+                  <span class="font-medium text-gray-800">Strengths:</span> Universal coverage, lower costs
+                </div>
+                <div>
+                  <span class="font-medium text-gray-800">Challenges:</span> Wait times for elective procedures
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+            <h3 class="font-serif text-xl font-semibold text-navy mb-4">Comparative Analysis: The U.S. vs. Other Developed Nations</h3>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-3">Spending Disparities</h4>
+                <p class="text-sm mb-3">
+                  The U.S. spends approximately $12,500 per person on healthcare, more than double the average of other wealthy countries <a href="#ref-54" class="text-navy hover:underline">[54]</a>. A coronary bypass surgery costs around $17,000 in Germany but upwards of $76,000 in the U.S. <a href="#ref-53" class="text-navy hover:underline">[53]</a>.
+                </p>
+
+                <h4 class="font-semibold text-gray-800 mb-3">Health Outcomes Gap</h4>
+                <p class="text-sm">
+                  Despite higher spending, the U.S. has lower life expectancy, higher infant mortality, and higher rates of unmanaged diabetes compared to countries with universal systems <a href="#ref-147" class="text-navy hover:underline">[147]</a>
+                  <a href="#ref-148" class="text-navy hover:underline">[148]</a>.
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-3">Administrative Costs</h4>
+                <p class="text-sm mb-3">
+                  Administrative costs for Medicare are around 4% of beneficiary cost-sharing, while private health insurance administrative costs are approximately 13% <a href="#ref-20" class="text-navy hover:underline">[20]</a>.
+                </p>
+
+                <div class="bg-blue-50 p-3 rounded text-sm">
+                  <strong class="text-navy">Key Finding:</strong> A single-payer system could save approximately $2 trillion over 10 years largely through reduced administrative costs <a href="#ref-18" class="text-navy hover:underline">[18]</a>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Affirmative Arguments Section -->
+      <section id="affirmative-arguments" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8">
+          <h2 class="font-serif text-3xl font-bold text-navy mb-8">Common Affirmative Arguments</h2>
+
+          <div class="grid lg:grid-cols-3 gap-8 mb-12">
+            <div class="lg:col-span-2">
+              <h3 class="font-serif text-xl font-semibold text-navy mb-4">Access and Equity</h3>
+
+              <div class="bg-soft-blue p-6 rounded-lg mb-6">
+                <h4 class="font-semibold text-navy mb-4">Ensuring Universal Coverage</h4>
+                <p class="mb-4">
+                  As of 2023, approximately 25.3 million non-elderly Americans remained uninsured <a href="#ref-49" class="text-navy hover:underline">[49]</a>. National health insurance would eliminate this problem by creating a single, universal system covering everyone.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded">
+                    <h5 class="font-medium text-navy mb-2">Current Problems</h5>
+                    <ul class="text-sm space-y-1">
+                      <li>• Delayed or forgone needed care</li>
+                      <li>• Worse health outcomes</li>
+                      <li>• Higher long-term costs</li>
+                      <li>• Financial insecurity</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded">
+                    <h5 class="font-medium text-navy mb-2">Affirmative Solutions</h5>
+                    <ul class="text-sm space-y-1">
+                      <li>• Guaranteed coverage for all residents</li>
+                      <li>• Improved population health</li>
+                      <li>• Financial security for families</li>
+                      <li>• Elimination of medical debt</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="font-semibold text-navy mb-3">Eliminating &#34;Job Lock&#34;</h4>
+              <p class="mb-4">
+                National health insurance would decouple coverage from employment, eliminating &#34;job lock&#34; where individuals stay in jobs solely to maintain health insurance. This would create a more dynamic labor market and improve individual freedom.
+              </p>
+
+              <h4 class="font-semibold text-navy mb-3">Addressing Health Disparities</h4>
+              <p class="mb-4">
+                The current system creates significant health disparities for marginalized communities. National health insurance would provide a single standard of care, helping to close gaps for low-income individuals, people of color, and rural residents.
+              </p>
+            </div>
+
+            <div class="space-y-6">
+              <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                <h4 class="font-serif text-lg font-semibold text-navy mb-4">Public Opinion Support</h4>
+                <div class="text-center mb-4">
+                  <div class="text-3xl font-bold text-navy">63%</div>
+                  <div class="text-sm text-gray-600">of Americans believe government should ensure health coverage</div>
+                </div>
+                <p class="text-xs text-gray-500">
+                  Source: Pew Research Center 2020 <a href="#ref-127" class="text-navy hover:underline">[127]</a>
+                </p>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                <h4 class="font-serif text-lg font-semibold text-navy mb-4">Healthcare as Human Right</h4>
+                <blockquote class="text-sm italic text-gray-700 mb-3">
+                  &#34;The United States is the only developed country that has failed to guarantee universal coverage, putting it at a competitive disadvantage.&#34;
+                </blockquote>
+                <p class="text-xs text-gray-500">
+                  This moral argument frames healthcare as fundamental to &#34;life, liberty, and the pursuit of happiness.&#34;
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h3 class="font-serif text-xl font-semibold text-navy mb-4">Cost Control and Economic Benefits</h3>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div class="bg-white p-6 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-navy mb-3">Government Price Negotiation</h4>
+                <p class="text-sm mb-3">
+                  A single-payer system would give government significant leverage to negotiate lower prices with pharmaceutical companies and healthcare providers.
+                </p>
+                <div class="text-sm text-gray-600">
+                  <strong>Estimated Savings:</strong> CBO projects public option could save $158 billion over 10 years <a href="#ref-18" class="text-navy hover:underline">[18]</a>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-navy mb-3">Administrative Efficiency</h4>
+                <p class="text-sm mb-3">
+                  Eliminating hundreds of private insurance plans and their associated bureaucracy would dramatically reduce administrative costs.
+                </p>
+                <div class="text-sm text-gray-600">
+                  <strong>Potential Savings:</strong> $2 trillion over 10 years through reduced administrative waste <a href="#ref-18" class="text-navy hover:underline">[18]</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
+              <h4 class="font-semibold text-green-800 mb-3">Eliminating Medical Bankruptcy</h4>
+              <p class="text-sm text-green-700 mb-3">
+                Medical debt is a leading cause of personal bankruptcy in the United States. National health insurance would eliminate this problem by removing cost-sharing requirements.
+              </p>
+              <ul class="text-sm text-green-700 space-y-1">
+                <li>• Financial security for families</li>
+                <li>• Reduced stress and improved health outcomes</li>
+                <li>• Economic benefits from freed-up disposable income</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Negative Arguments Section -->
+      <section id="negative-arguments" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8">
+          <h2 class="font-serif text-3xl font-bold text-navy mb-8">Common Negative Arguments and Critiques</h2>
+
+          <div class="mb-12">
+            <h3 class="font-serif text-xl font-semibold text-navy mb-6">Economic and Fiscal Disadvantages</h3>
+
+            <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-600 mb-6">
+              <h4 class="font-semibold text-red-800 mb-4">Implementation Costs</h4>
+              <p class="text-red-700 mb-4">
+                &#34;Medicare for All&#34; is estimated to cost between $30 trillion and $40 trillion over 10 years, requiring massive tax increases that could harm the economy.
+              </p>
+
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white p-3 rounded">
+                  <div class="text-lg font-bold text-red-600">$30-40T</div>
+                  <div class="text-xs text-gray-600">Estimated 10-year cost</div>
+                </div>
+                <div class="bg-white p-3 rounded">
+                  <div class="text-lg font-bold text-red-600">Massive</div>
+                  <div class="text-xs text-gray-600">Tax increases required</div>
+                </div>
+                <div class="bg-white p-3 rounded">
+                  <div class="text-lg font-bold text-red-600">Unsustainable</div>
+                  <div class="text-xs text-gray-600">Long-term fiscal impact</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div class="bg-white p-6 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-navy mb-3">Federal Deficit Impact</h4>
+                <p class="text-sm mb-3">
+                  The U.S. national debt is projected to reach 200% of GDP by 2050. Adding another massive entitlement program would exacerbate this crisis.
+                </p>
+                <div class="text-sm text-gray-600">
+                  <strong>Concerns:</strong> Fiscal unsustainability, potential debt crisis, reduced economic growth
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-navy mb-3">Economic Disruption</h4>
+                <p class="text-sm mb-3">
+                  Eliminating the private insurance industry would cause massive job losses and disrupt a sector employing millions of Americans.
+                </p>
+                <div class="text-sm text-gray-600">
+                  <strong>Impacts:</strong> Job losses, reduced private investment, market instability
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h3 class="font-serif text-xl font-semibold text-navy mb-6">Systemic and Operational Critiques</h3>
+
+            <div class="space-y-6">
+              <div class="bg-white p-6 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-navy mb-3">Government Inefficiency</h4>
+                <p class="text-sm mb-3">
+                  Government-run systems are often bureaucratic, inefficient, and unresponsive to consumer needs compared to market-based solutions.
+                </p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• One-size-fits-all approach fails diverse population</li>
+                  <li>• Political interference in healthcare decisions</li>
+                  <li>• Reduced quality and innovation</li>
+                </ul>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-navy mb-3">Healthcare Rationing</h4>
+                <p class="text-sm mb-3">
+                  Government budget constraints would inevitably lead to healthcare rationing, with long waiting lists for procedures and treatments.
+                </p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• Limited access to specialists and treatments</li>
+                  <li>• Cost-focused rather than quality-focused care</li>
+                  <li>• Reduced patient choice and control</li>
+                </ul>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-navy mb-3">Provider Reimbursement</h4>
+                <p class="text-sm mb-3">
+                  Government-set reimbursement rates would likely be lower than private insurance rates, potentially leading to provider shortages and reduced quality of care.
+                </p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• Reduced income for healthcare professionals</li>
+                  <li>• Fewer people entering medical professions</li>
+                  <li>• Longer wait times and reduced access</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h3 class="font-serif text-xl font-semibold text-navy mb-6">Innovation and Private Sector Impact</h3>
+
+            <div class="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-600 mb-6">
+              <h4 class="font-semibold text-yellow-800 mb-4">Medical Innovation Risk</h4>
+              <p class="text-yellow-700 mb-4">
+                The profit motive drives medical research and innovation. Eliminating this through government control could stifle development of new treatments and technologies.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded">
+                  <h5 class="font-medium text-yellow-800 mb-2">Current Innovation Drivers</h5>
+                  <ul class="text-sm text-yellow-700 space-y-1">
+                    <li>• Private sector research and development</li>
+                    <li>• Profit incentives for new drug development</li>
+                    <li>• Competitive medical technology sector</li>
+                    <li>• U.S. leadership in medical advances</li>
+                  </ul>
+                </div>
+                <div class="bg-white p-4 rounded">
+                  <h5 class="font-medium text-yellow-800 mb-2">Potential Negative Impacts</h5>
+                  <ul class="text-sm text-yellow-700 space-y-1">
+                    <li>• Reduced investment in medical research</li>
+                    <li>• Slower development of new treatments</li>
+                    <li>• Loss of U.S. competitive advantage</li>
+                    <li>• Fewer medical breakthroughs</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-navy mb-6">Philosophical Critiques (Ks)</h3>
+
+            <div class="space-y-6">
+              <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600">
+                <h4 class="font-semibold text-purple-800 mb-3">Capitalism Kritik</h4>
+                <p class="text-purple-700 text-sm mb-3">
+                  Challenges the commodification of healthcare, arguing that treating health as a market good dehumanizes patients and prioritizes profit over care.
+                </p>
+                <div class="text-xs text-purple-600">
+                  <strong>Alternative:</strong> Solidarity-based healthcare system focused on mutual aid rather than market transactions
+                </div>
+              </div>
+
+              <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
+                <h4 class="font-semibold text-blue-800 mb-3">State-Centrism Kritik</h4>
+                <p class="text-blue-700 text-sm mb-3">
+                  Argues that federal government solutions are inherently bureaucratic and unresponsive, advocating for decentralized, community-based approaches.
+                </p>
+                <div class="text-xs text-blue-600">
+                  <strong>Alternative:</strong> Local and community-controlled healthcare initiatives
+                </div>
+              </div>
+
+              <div class="bg-indigo-50 p-6 rounded-lg border-l-4 border-indigo-600">
+                <h4 class="font-semibold text-indigo-800 mb-3">Biopower Kritik</h4>
+                <p class="text-indigo-700 text-sm mb-3">
+                  Based on Foucault&#39;s concept, argues that national health insurance represents government control over citizens&#39; bodies and lives.
+                </p>
+                <div class="text-xs text-indigo-600">
+                  <strong>Alternative:</strong> Resistance to state power and individual autonomy in healthcare decisions
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusion Section -->
+      <section id="conclusion" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
+          <h2 class="font-serif text-3xl font-bold text-navy mb-8">Conclusion: The Path Forward</h2>
+
+          <div class="prose prose-lg max-w-none">
+            <p class="text-lg leading-relaxed mb-6">
+              The debate over national health insurance represents one of the most fundamental and enduring conflicts in American domestic policy. At its core, this debate forces a confrontation between competing visions of government&#39;s role in ensuring the health and well-being of its citizens—a tension that has shaped U.S. politics for over eight decades.
+            </p>
+
+            <div class="bg-soft-blue p-6 rounded-lg mb-8 border-l-4 border-navy">
+              <h3 class="font-serif text-xl font-semibold text-navy mb-4">The Core Tensions</h3>
+              <p class="mb-4">
+                The national health insurance debate encapsulates several fundamental tensions that define American political discourse:
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-navy mb-2">Individual vs. Social Responsibility</h4>
+                  <p class="text-sm">The debate reflects different views on whether healthcare is primarily an individual responsibility or a collective social obligation.</p>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-navy mb-2">Market vs. Government Solutions</h4>
+                  <p class="text-sm">It embodies the conflict between faith in market-based solutions and confidence in government intervention.</p>
+                </div>
+                <div>
+                  <h4 class="font-semibent text-navy mb-2">Rights vs. Privileges</h4>
+                  <p class="text-sm">The discussion centers on whether healthcare is a fundamental right or a commodity to be purchased in the marketplace.</p>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-navy mb-2">Federal vs. State Authority</h4>
+                  <p class="text-sm">It raises questions about the appropriate level of government for addressing healthcare policy.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-lg leading-relaxed mb-6">
+              For the TOC-bound debater, this topic offers both challenge and opportunity. Success requires not merely memorizing statistics or mastering policy details, but developing a sophisticated understanding of the philosophical, economic, and political dimensions that have shaped this debate for generations.
+            </p>
+
+            <div class="bg-gray-50 p-6 rounded-lg mb-8">
+              <h3 class="font-serif text-xl font-semibold text-navy mb-4">Strategic Considerations for Competitive Debate</h3>
+
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div class="bg-navy text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">1</div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Master the Historical Context</h4>
+                    <p class="text-sm text-gray-600">Understanding the evolution of U.S. health policy provides the foundation for sophisticated argumentation and helps explain the persistence of current problems.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div class="bg-navy text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">2</div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Leverage Comparative Analysis</h4>
+                    <p class="text-sm text-gray-600">International comparisons provide compelling evidence for both access and cost arguments, while highlighting potential implementation challenges.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div class="bg-navy text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">3</div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Understand Policy Nuances</h4>
+                    <p class="text-sm text-gray-600">The distinction between single-payer and public option approaches creates different argumentation landscapes and requires tailored strategies.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div class="bg-navy text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">4</div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Frame the Philosophical Debate</h4>
+                    <p class="text-sm text-gray-600">The most persuasive arguments often appeal to fundamental values about justice, equity, and government&#39;s proper role in society.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-lg leading-relaxed mb-6">
+              As the 2026-2027 debate season unfolds, debaters will navigate not just abstract policy questions but the lived realities of millions of Americans facing healthcare insecurity. The expiration of enhanced ACA subsidies at the end of 2025 has created a new sense of urgency, with premium increases projected to more than double for some individuals <a href="#ref-443" class="text-navy hover:underline">[443]</a>.
+            </p>
+
+            <blockquote class="border-l-4 border-navy pl-6 py-4 bg-gray-50 rounded-r-lg text-lg italic mb-6">
+              &#34;The debate over national health insurance is ultimately about what kind of society we want to be—one where healthcare is a privilege of the few or a right of all citizens.&#34;
+            </blockquote>
+
+            <p class="text-lg leading-relaxed mb-6">
+              The resolution&#39;s emphasis on &#34;establish&#34; suggests a deliberate act of creation, compelling debaters to consider not just what is wrong with the current system but how to build something better. Whether through the comprehensive transformation of &#34;Medicare for All&#34; or the incremental approach of a public option, affirmative teams must articulate a clear vision for a more equitable and efficient healthcare system.
+            </p>
+
+            <p class="text-lg leading-relaxed">
+              For negative teams, the challenge lies in articulating not just what might be lost in transition but what values and systems are worth preserving. The debate over national health insurance is ultimately about balancing competing goods: equity versus choice, efficiency versus innovation, collective responsibility versus individual freedom.
+            </p>
+
+            <div class="mt-8 p-6 bg-navy text-white rounded-lg">
+              <h3 class="font-serif text-xl font-semibold mb-4">Final Thoughts for the Competitive Debater</h3>
+              <p class="text-blue-100 mb-4">
+                Success on this topic requires more than technical proficiency—it demands the ability to connect policy details to fundamental questions about justice, equity, and the role of government in a democratic society. The teams that excel will be those that can move beyond reciting statistics to telling compelling stories about the human impact of healthcare policy.
+              </p>
+              <p class="text-blue-100">
+                As you prepare for tournaments like the TOC and state championships, remember that this debate is not just about winning rounds but about contributing to a national conversation that will shape the future of American healthcare for decades to come. The skills you develop in researching, analyzing, and articulating arguments on this topic will serve you well beyond the debate round, preparing you to engage as informed citizens in one of the most important policy discussions of our time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- References Section -->
+      <section class="py-12 bg-gray-100 border-t border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
+          <h3 class="font-serif text-xl font-semibold text-navy mb-6">References</h3>
+          <div class="text-sm space-y-2">
+            <div id="ref-452">[452] <a href="https://idhsaa.org/asset/DEBATE/2026-27%20Policy%20Debate%20Topic%20Press%20Release.pdf" class="text-navy hover:underline" target="_blank">NFHS 2026-2027 Policy Debate Topic Announcement</a>
+            </div>
+            <div id="ref-433">[433] <a href="https://chsaanow.com/news/2025/8/21/speech-debate-five-debate-topic-choices-announced-for-2026-27-national-high-school-policy-debate-topic.aspx" class="text-navy hover:underline" target="_blank">CHSAA Now: Debate Topic Choices Announced</a>
+            </div>
+            <div id="ref-362">[362] <a href="https://www.usnews.com/news/health-news/articles/2026-01-15/the-health-care-debate-is-back-in-washington-it-never-really-went-away" class="text-navy hover:underline" target="_blank">US News: The Health Care Debate is Back in Washington</a>
+            </div>
+            <div id="ref-323">[323] <a href="https://www.britannica.com/procon/universal-health-care-debate" class="text-navy hover:underline" target="_blank">Britannica: Universal Health Care Debate</a>
+            </div>
+            <div id="ref-281">[281] <a href="https://ballotpedia.org/Affordable_Care_Act" class="text-navy hover:underline" target="_blank">Ballotpedia: Affordable Care Act</a>
+            </div>
+            <div id="ref-279">[279] <a href="https://www.kff.org/elections/health-policy-101-the-politics-of-health-care-and-elections/?entry=table-of-contents-the-affordable-care-act-obamacare" class="text-navy hover:underline" target="_blank">KFF: Health Policy 101 - Politics of Health Care</a>
+            </div>
+            <div id="ref-49">[49] <a href="https://www.britannica.com/procon/universal-health-care-debate" class="text-navy hover:underline" target="_blank">Britannica: Universal Health Care Debate</a>
+            </div>
+            <div id="ref-54">[54] <a href="https://debbieellis.co.uk/us-vs-uk-healthcare-costs-which-country-pays-more" class="text-navy hover:underline" target="_blank">US vs UK Healthcare Costs Comparison</a>
+            </div>
+            <div id="ref-76">[76] <a href="https://en.wikipedia.org/wiki/List_of_countries_by_total_health_expenditure_per_capita" class="text-navy hover:underline" target="_blank">Wikipedia: Health Expenditure Per Capita by Country</a>
+            </div>
+            <div id="ref-3">[3] <a href="https://www.congress.gov/bill/119th-congress/senate-bill/1506" class="text-navy hover:underline" target="_blank">Congress.gov: Medicare for All Act (S.1506)</a>
+            </div>
+            <div id="ref-4">[4] <a href="https://www.congress.gov/bill/119th-congress/house-bill/3069" class="text-navy hover:underline" target="_blank">Congress.gov: Medicare for All Act (H.R.3069)</a>
+            </div>
+            <div id="ref-387">[387] <a href="https://www.slotkin.senate.gov/2026/01/09/slotkin-whitehouse-and-schakowsky-introduce-public-health-insurance-option-legislation/" class="text-navy hover:underline" target="_blank">Affordable CHOICE Act Legislation</a>
+            </div>
+            <div id="ref-18">[18] <a href="https://www.citizen.org/news/fact-check-medicare-for-all-would-save-the-u-s-trillions-public-option-would-leave-millions-uninsured-not-garner-savings/" class="text-navy hover:underline" target="_blank">Citizen.org: Medicare for All Cost Analysis</a>
+            </div>
+            <div id="ref-6">[6] <a href="https://nevadacurrent.com/2026/01/08/with-health-insurance-premiums-rising-nevadas-new-public-option-is-proving-popular/" class="text-navy hover:underline" target="_blank">Nevada Current: Public Option Success</a>
+            </div>
+            <div id="ref-127">[127] <a href="https://www.dataforprogress.org/blog/2025/11/medicare-for-all-is-popular-even-when-put-up-against-attacks" class="text-navy hover:underline" target="_blank">Data for Progress: Medicare for All Polling</a>
+            </div>
+            <div id="ref-443">[443] <a href="https://www.usnews.com/news/politics/articles/2025-12-18/americans-facing-soaring-health-insurance-costs-may-get-a-lifeline-in-2026-experts-say" class="text-navy hover:underline" target="_blank">US News: Rising Health Insurance Costs</a>
+            </div>
+            <div id="ref-7">[7] <a href="https://healthbenefits.net/nevada-public-option-2026/" class="text-navy hover:underline" target="_blank">Health Benefits: Nevada Public Option 2026</a>
+            </div>
+            <div id="ref-20">[20] <a href="https://healthandeconomy.org/medicare-for-all-leaving-no-one-behind/" class="text-navy hover:underline" target="_blank">Health and Economy: Administrative Costs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+        // Initialize Mermaid with improved theming
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#dbeafe',
+                primaryTextColor: '#1e3a8a',
+                primaryBorderColor: '#1e3a8a',
+                lineColor: '#374151',
+                secondaryColor: '#f8fafc',
+                tertiaryColor: '#e2e8f0',
+                background: '#ffffff',
+                mainBkg: '#dbeafe',
+                secondBkg: '#f8fafc',
+                tertiaryColor: '#e2e8f0',
+                primaryBorderColor: '#1e3a8a',
+                primaryTextColor: '#1e3a8a',
+                secondaryTextColor: '#374151',
+                tertiaryTextColor: '#6b7280',
+                lineColor: '#374151',
+                textColor: '#374151',
+                THEME_COLOR_LIMIT: 12
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 20
+            },
+            fontSize: 16,
+            fontFamily: 'Inter, sans-serif'
+        });
+
+        // Initialize Mermaid Controls for zoom and pan
+        function initializeMermaidControls() {
+            const containers = document.querySelectorAll('.mermaid-container');
+
+            containers.forEach(container => {
+            const mermaidElement = container.querySelector('.mermaid');
+            let scale = 1;
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            // 触摸相关状态
+            let isTouch = false;
+            let touchStartTime = 0;
+            let initialDistance = 0;
+            let initialScale = 1;
+            let isPinching = false;
+
+            // Zoom controls
+            const zoomInBtn = container.querySelector('.zoom-in');
+            const zoomOutBtn = container.querySelector('.zoom-out');
+            const resetBtn = container.querySelector('.reset-zoom');
+            const fullscreenBtn = container.querySelector('.fullscreen');
+
+            function updateTransform() {
+                mermaidElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+                if (scale > 1) {
+                container.classList.add('zoomed');
+                } else {
+                container.classList.remove('zoomed');
+                }
+
+                mermaidElement.style.cursor = isDragging ? 'grabbing' : 'grab';
+            }
+
+            if (zoomInBtn) {
+                zoomInBtn.addEventListener('click', () => {
+                scale = Math.min(scale * 1.25, 4);
+                updateTransform();
+                });
+            }
+
+            if (zoomOutBtn) {
+                zoomOutBtn.addEventListener('click', () => {
+                scale = Math.max(scale / 1.25, 0.3);
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                updateTransform();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                scale = 1;
+                translateX = 0;
+                translateY = 0;
+                updateTransform();
+                });
+            }
+
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', () => {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                } else if (container.msRequestFullscreen) {
+                    container.msRequestFullscreen();
+                }
+                });
+            }
+
+            // Mouse Events
+            mermaidElement.addEventListener('mousedown', (e) => {
+                if (isTouch) return; // 如果是触摸设备，忽略鼠标事件
+
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                mermaidElement.style.cursor = 'grabbing';
+                updateTransform();
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging && !isTouch) {
+                translateX = e.clientX - startX;
+                translateY = e.clientY - startY;
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            // 获取两点之间的距离
+            function getTouchDistance(touch1, touch2) {
+                return Math.hypot(
+                touch2.clientX - touch1.clientX,
+                touch2.clientY - touch1.clientY
+                );
+            }
+
+            // Touch Events - 触摸事件处理
+            mermaidElement.addEventListener('touchstart', (e) => {
+                isTouch = true;
+                touchStartTime = Date.now();
+
+                if (e.touches.length === 1) {
+                // 单指拖动
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+
+                } else if (e.touches.length === 2) {
+                // 双指缩放
+                isPinching = true;
+                isDragging = false;
+
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                initialDistance = getTouchDistance(touch1, touch2);
+                initialScale = scale;
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && isDragging && !isPinching) {
+                // 单指拖动
+                const touch = e.touches[0];
+                translateX = touch.clientX - startX;
+                translateY = touch.clientY - startY;
+                updateTransform();
+
+                } else if (e.touches.length === 2 && isPinching) {
+                // 双指缩放
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const currentDistance = getTouchDistance(touch1, touch2);
+
+                if (initialDistance > 0) {
+                    const newScale = Math.min(Math.max(
+                    initialScale * (currentDistance / initialDistance),
+                    0.3
+                    ), 4);
+                    scale = newScale;
+                    updateTransform();
+                }
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchend', (e) => {
+                // 重置状态
+                if (e.touches.length === 0) {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                // 延迟重置isTouch，避免鼠标事件立即触发
+                setTimeout(() => {
+                    isTouch = false;
+                }, 100);
+                } else if (e.touches.length === 1 && isPinching) {
+                // 从双指变为单指，切换为拖动模式
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+                }
+
+                updateTransform();
+            });
+
+            mermaidElement.addEventListener('touchcancel', (e) => {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                setTimeout(() => {
+                isTouch = false;
+                }, 100);
+
+                updateTransform();
+            });
+
+            // Enhanced wheel zoom with better center point handling
+            container.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const delta = e.deltaY > 0 ? 0.9 : 1.1;
+                const newScale = Math.min(Math.max(scale * delta, 0.3), 4);
+
+                // Adjust translation to zoom towards center
+                if (newScale !== scale) {
+                const scaleDiff = newScale / scale;
+                translateX = translateX * scaleDiff;
+                translateY = translateY * scaleDiff;
+                scale = newScale;
+
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+
+                updateTransform();
+                }
+            });
+
+            // Initialize display
+            updateTransform();
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Highlight active section in TOC
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const tocLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tocLinks.forEach(link => {
+                link.classList.remove('text-navy', 'font-semibold');
+                link.classList.add('text-warm-gray');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.remove('text-warm-gray');
+                    link.classList.add('text-navy', 'font-semibold');
+                }
+            });
+        });
+
+        // Toggle TOC on mobile
+        document.getElementById('toc-toggle').addEventListener('click', function() {
+            const toc = document.getElementById('toc');
+            toc.classList.toggle('-translate-x-full');
+            toc.classList.toggle('translate-x-0');
+        });
+
+        // Close TOC when clicking on a link (mobile)
+        document.querySelectorAll('#toc a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth < 768) {
+                    const toc = document.getElementById('toc');
+                    toc.classList.add('-translate-x-full');
+                    toc.classList.remove('translate-x-0');
+                }
+            });
+        });
+
+        // Initialize mermaid controls when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMermaidControls();
+        });
+    </script>
+  
+
+</body></html>
